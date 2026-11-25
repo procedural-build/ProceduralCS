@@ -14,6 +14,7 @@ namespace ComputeCS.types
         public List<object> Angles;
         public Dictionary<string, object> Overrides;
         public List<Dictionary<string, object>> Files;
+        public bool RunLocal;
         
         public object Clone()
         {

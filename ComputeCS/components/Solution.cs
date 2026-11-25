@@ -17,7 +17,8 @@ namespace ComputeCS.Components
             string iterations,
             List<List<double>> numberOfAngles,
             string overrides = null,
-            List<string> files = null
+            List<string> files = null,
+            bool runLocal = false
         )
         {
             var inputData = new Inputs().FromJson(inputJson);
@@ -54,7 +55,8 @@ namespace ComputeCS.Components
                 Iterations = _iterations,
                 Angles = caseType == "VirtualWindTunnel"? GetAngleListFromNumber(numberOfAngles, _overrides): null,
                 Overrides = _overrides,
-                Files = _files
+                Files = _files,
+                RunLocal = runLocal
             };
 
             inputData.CFDSolution = solution;

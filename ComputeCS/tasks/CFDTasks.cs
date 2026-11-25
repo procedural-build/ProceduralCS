@@ -36,9 +36,8 @@ namespace ComputeCS.Tasks
             
             var createParams = new Dictionary<string, object>
             {
-                {
-                    "config", config
-                }
+                {"config", config},
+                {"target", solution.RunLocal ? "local" : "aws"}
             };
 
             return createParams.ContainsKey("config")
@@ -80,9 +79,8 @@ namespace ComputeCS.Tasks
 
             var createParams = new Dictionary<string, object>
             {
-                {
-                    "config", config
-                }
+                {"config", config},
+                {"target", solution.RunLocal ? "local" : "aws"}
             };
 
             return SendCFDTask(tokens, url, path, solution, parentTaskId, meshTaskId, createParams, create);

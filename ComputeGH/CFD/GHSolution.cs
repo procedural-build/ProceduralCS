@@ -69,12 +69,16 @@ namespace ComputeCS.Grasshopper
                 "    \"webhook\": \"url\"\n" +
                 "}",
                 GH_ParamAccess.item);
+            pManager.AddBooleanParameter("RunLocal", "RunLocal",
+                "When true, the task target is local and compute-runner executes the solve.",
+                GH_ParamAccess.item, false);
 
             pManager[2].Optional = true;
             pManager[3].Optional = true;
             pManager[5].Optional = true;
             pManager[6].Optional = true;
             pManager[7].Optional = true;
+            pManager[8].Optional = true;
 
             AddNamedValues(pManager[2] as Param_Integer, Solvers);
             AddNamedValues(pManager[3] as Param_Integer, CaseTypes);
@@ -125,6 +129,8 @@ namespace ComputeCS.Grasshopper
             DA.GetDataList(5, iterations);
             DA.GetDataTree(6, out numberOfAngles);
             DA.GetData(7, ref overrides);
+            var runLocal = false;
+            DA.GetData(8, ref runLocal);
 
             var outputs = CFDSolution.Setup(
                 inputJson,
@@ -134,7 +140,9 @@ namespace ComputeCS.Grasshopper
                 boundaryConditions,
                 ConvertIterations(iterations),
                 ConvertAnglesToList(numberOfAngles),
-                overrides
+                overrides,
+                null,
+                runLocal
             );
 
 
